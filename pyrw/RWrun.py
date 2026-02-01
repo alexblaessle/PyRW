@@ -115,18 +115,20 @@ class run:
 			self.tStepVec.append(time.clock()-tStepStart)
 			
 			
+			
 			#Check BC
 			tBCStart=time.clock()
 			W.checkBC()
                         self.tBCVec.append(time.clock()-tBCStart)
                         
+                     
                         
 		#Check HC
 		for W in self.RW.walkers:
 			tHCStart=time.clock()
 			W.checkHC()
                         self.tHCVec.append(time.clock()-tHCStart)
-                        
+
 			#Update trajectory
 			tTrajStart=time.clock()
 			W.toTraj()

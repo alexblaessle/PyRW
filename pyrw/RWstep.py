@@ -84,6 +84,7 @@ class step(object):
 			#print self.gamaVec[i], " <= ", rand_mode , " < = " 
 			if self.gammaVec[i]<=rand_mode and rand_mode<=self.gammaVec[i+1]:
 				self.superpositions[i].doStep()
+				self.walker.superpDone.append(i)
 				break
 			
 	def addSuperposition(self,r,gamma,kappa):
@@ -133,6 +134,9 @@ class CorRWstep(step):
 		
 		#Add simple correlated random walk
 		self.addSuperposition(r,1,kappa)
+		
+	def setKappa(self,kappa):
+		self.superpositions[0].setKappa(kappa)
 		
 class CCRWstep(step):
 	
@@ -196,7 +200,7 @@ class SCCRWstep(CCRWstep):
 			#print self.gamaVec[i], " <= ", rand_mode , " < = " 
 			if self.gammaVec[i]<=rand_mode and rand_mode<=self.gammaVec[i+1]:
 				self.superpositions[i].doStep()
-				
+				self.walker.superpDone.append(i)
 				# Special clause to adjust gamma
 				if i==self.gammaSup:
 					idxs=[0,1]

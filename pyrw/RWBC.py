@@ -319,7 +319,7 @@ class setBack(BC):
 		super(setBack, self).__init__(w,1,Id,edge,direcBehaviour)
 		
 	def hit(self,xold,xnew,breakAtProblem=False,debug=False):
-              
+		
                 if self.edge.domain.typ=='circle':
 			xinterc=self.circleHit(xold,xnew,breakAtProblem=breakAtProblem,debug=debug)
 		else:
@@ -344,25 +344,28 @@ class setBack(BC):
 	
 	def circleHit(self,xold,xnew,breakAtProblem=False,debug=False):
 	
+		# Check if geometry is circle
 		if self.edge.domain.typ!='circle':
 			if debug:
 				print "Warning, geometry is not circle!"
 		
+		# Check if xold is in circle
 		if self.circCheck(xold,self.edge.vcenter.x,self.edge.radius,tol=0.)>=0:
 			if debug:
 				print "Warning, xold is out or on of circle!"
 				if breakAtProblem:
 					raw_input()
 		
-		if self.direcBehaviour==0:
-			self.walker.d=None
-		elif self.direcBehaviour==1:
-			self.walker.d=np.mod(self.walker.d+np.pi,2*np.pi)			
-		
-		if self.circCheck(xnew,self.edge.vcenter.x,self.edge.radius,tol=0.)>=0:
-			return xold
-		else:
+		if self.circCheck(xnew,self.edge.vcenter.x,self.edge.radius,tol=0.)<=0:
 			return xnew
+		else:
+			
+			if self.direcBehaviour==0:
+				self.walker.d=None
+			elif self.direcBehaviour==1:
+				self.walker.d=np.mod(self.walker.d+np.pi,2*np.pi)
+			
+			return xold
 			
 		
 		

@@ -57,12 +57,14 @@ class superposition:
 		
 	def doStep(self):
 		
-	
 		#Direction
 		if self.kappa==0 or self.walker.d==None:
 			phi_rand=np.random.uniform(-1,1,1)[0]*np.pi
 		else:
+			#phi_rand=self.walker.d+np.random.vonmises(self.walker.d,self.kappa)
+		
 			phi_rand=np.random.vonmises(self.walker.d,self.kappa)
+	
 		direc=np.array([np.cos(phi_rand),np.sin(phi_rand)])
 		
 		#Choosing step length
@@ -74,7 +76,7 @@ class superposition:
 		
 		#Safe direction
 		self.walker.d=phi_rand
-		
+	
 		return self.walker.x, self.walker.d
         
         def setR(self,r):

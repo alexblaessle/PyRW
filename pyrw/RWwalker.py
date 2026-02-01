@@ -88,6 +88,9 @@ class walker:
 		#Bookkeeping of trajectory
 		self.traj=[self.x0]
 		
+		# Bookkeeping of superpositions done
+		self.superpDone=[]
+		
 		#BCs
 		self.BCmap=np.zeros((2,len(self.RW.domain.edges)))
 		self.BCIds=[]
@@ -252,7 +255,7 @@ class walker:
 		elif typ=='CRW':
 			self.step=RWstep.CRWstep(self,rs[0],rs[1],gammas[0])
 		elif typ=='CorRW':
-			self.step=RWstep.CRWstep(self,r,kappas[1])
+			self.step=RWstep.CorRWstep(self,rs[0],kappas[1])
 		elif typ=='CCRW':
 			self.step=RWstep.CCRWstep(self,rs[0],rs[1],gammas[0],kappas[1])
 		elif typ=='SCCRW':
